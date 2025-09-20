@@ -1,0 +1,95 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  /* Peut être ajusté pour être plus petit sur les petits écrans */
+  display: flex;
+  justify-content: center;
+  /* Centrer horizontalement */
+  align-items: center;
+  /* Centrer verticalement */
+  height: 100vh;
+  /* Prendre toute la hauteur de la fenêtre */
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+  background-color: white;
+  /* Assurez-vous que la carte a un fond */
+  border-radius: 8px;
+  /* Coins arrondis pour l'esthétique */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  /* Ombre pour le relief */
+  width: 100%;
+  /* Largeur maximale */
+  max-width: 400px;
+  /* Largeur maximale de la carte */
+}
+
+/* Ajoutez des media queries pour rendre le contenu responsive */
+@media (max-width: 768px) {
+  #root {
+    padding: 1rem;
+    /* Réduire le padding sur les petits écrans */
+    height: auto;
+    /* Laissez la hauteur s'ajuster au contenu */
+  }
+
+  .card {
+    padding: 1.5em;
+    /* Réduire le padding de la carte pour les petits écrans */
+    max-width: 90%;
+    /* Permettre à la carte de prendre plus de place sur les petits écrans */
+  }
+
+  .logo {
+    height: 4em;
+    /* Ajuster la taille du logo pour les petits écrans */
+    padding: 1em;
+    /* Ajuster le padding du logo pour les petits écrans */
+  }
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}

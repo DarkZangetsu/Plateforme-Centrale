@@ -1,0 +1,46 @@
+services:
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://10.85.1.14:8000/graphql/
+    networks:
+      - monitoring-network
+    restart: always 
+  
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - POSTGRES_HOST=dev-monitoring-postgres-1
+      - ALLOWED_HOSTS=*
+    networks:
+      - monitoring-network
+    restart: always
+
+  postgres:
+    image: postgres:13
+    environment:
+      - POSTGRES_DB=Infra-DB
+      - POSTGRES_USER=Admin-DB
+      - POSTGRES_PASSWORD=@de$!NFRA2025
+    ports:
+      - "5432:5432"
+    volumes:
+      - /var/lib/postgresql/data
+    networks:
+      - monitoring-network
+    restart: always
+  
+
+networks:
+  monitoring-network:
+    driver: bridge

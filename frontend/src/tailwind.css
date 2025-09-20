@@ -1,0 +1,23 @@
+/* Taille du logo */
+.w-28-5 {
+    width: auto;
+    /* Equivalent to 28.5px */
+}
+
+.h-28-5 {
+    height: 11rem;
+    /* Equivalent to 28.5px */
+}
+
+.h-icon {
+    height: 130px;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%; /* Prend toute la largeur sur mobile */
+    max-width: none; /* Pas de largeur maximale */
+  }
+}
+
+/* ======================================= */
